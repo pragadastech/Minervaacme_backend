@@ -35,15 +35,23 @@ async def _ensure_columns(conn):
             "ALTER TABLE website_settings ADD COLUMN IF NOT EXISTS landing_config JSONB NOT NULL DEFAULT '{}'::jsonb"
         )
     )
-    # Legacy pricing columns from the old CMS — keep rows writable without price data
+    # Legacy pricing column — only touch it if an older DB still has it
     await conn.execute(
-        text("ALTER TABLE products ALTER COLUMN currency SET DEFAULT 'USD'")
-    )
-    await conn.execute(
-        text("ALTER TABLE products ALTER COLUMN currency DROP NOT NULL")
-    )
-    await conn.execute(
-        text("UPDATE products SET currency = 'USD' WHERE currency IS NULL")
+        text(
+            """
+            DO $$
+            BEGIN
+              IF EXISTS (
+                SELECT 1 FROM information_schema.columns
+                WHERE table_name = 'products' AND column_name = 'currency'
+              ) THEN
+                ALTER TABLE products ALTER COLUMN currency SET DEFAULT 'USD';
+                ALTER TABLE products ALTER COLUMN currency DROP NOT NULL;
+                UPDATE products SET currency = 'USD' WHERE currency IS NULL;
+              END IF;
+            END $$;
+            """
+        )
     )
     # Drop legacy FK to removed pages table (pages CMS was deleted)
     await conn.execute(
