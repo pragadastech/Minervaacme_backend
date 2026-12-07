@@ -17,8 +17,10 @@ def normalize_database_url(url: str) -> str:
         url = "postgresql+asyncpg://" + url[len("postgres://") :]
     elif url.startswith("postgresql://") and "+asyncpg" not in url:
         url = "postgresql+asyncpg://" + url[len("postgresql://") :]
-    # Railway Postgres typically requires TLS
-    if "railway" in url and "ssl=" not in url and "sslmode=" not in url:
+    # Public Railway proxies need TLS; private *.railway.internal does not
+    is_internal = ".railway.internal" in url
+    has_ssl = "ssl=" in url or "sslmode=" in url
+    if "railway" in url and not is_internal and not has_ssl:
         sep = "&" if "?" in url else "?"
         url = f"{url}{sep}ssl=require"
     return url
