@@ -1,0 +1,1 @@
+"""Minerva Acme backend application."""

@@ -1,0 +1,35 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Database
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+greenlet==3.1.1
+
+# Validation / settings
+pydantic==2.10.3
+pydantic-settings==2.6.1
+email-validator==2.2.0
+
+# Auth / security
+pwdlib[argon2]==0.2.1
+PyJWT==2.10.1
+cryptography==44.0.0
+
+# Storage
+aiofiles==24.1.0
+boto3==1.35.76
+Pillow==11.0.0
+
+# Utilities
+httpx==0.28.1
+orjson==3.10.12
+bleach==6.2.0
+python-slugify==8.0.4
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
