@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     backend_cors_origins: list[str] = Field(
         default_factory=lambda: [
+            "https://www.minervaacme.com",
+            "https://minervaacme.com",
             "http://localhost:3000",
             "http://localhost:3001",
             "http://127.0.0.1:3000",
