@@ -56,7 +56,7 @@ async def list_people(db: DbSession):
     result = await db.execute(
         select(TeamMember)
         .where(TeamMember.is_published.is_(True), TeamMember.deleted_at.is_(None))
-        .order_by(TeamMember.display_order)
+        .order_by(TeamMember.display_order, TeamMember.created_at.desc())
     )
     items = result.scalars().all()
     return ok(
