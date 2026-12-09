@@ -10,6 +10,7 @@ from app.models.navigation import NavigationItem, NavigationMenu
 from app.models.website import WebsiteSettings
 from app.schemas.common import ok
 from app.schemas.website import PublicWebsiteOut
+from app.services.landing_config import merge_landing_config
 
 router = APIRouter(tags=["public-website"])
 
@@ -51,7 +52,7 @@ async def get_public_website(db: DbSession):
         contact_info=settings_row.contact_info or {},
         announcement_bar=settings_row.announcement_bar,
         default_seo=settings_row.default_seo or {},
-        landing_config=settings_row.landing_config or {},
+        landing_config=merge_landing_config(settings_row.landing_config),
         maintenance_mode=settings_row.maintenance_mode,
     )
     return ok(data.model_dump())

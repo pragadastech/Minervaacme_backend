@@ -113,6 +113,16 @@ class WebsiteSettings(Base, UUIDPrimaryKeyMixin, TimestampMixin):
                 "content": "",
                 "image_url": "",
             },
+            "vision": {
+                "eyebrow": "Vision",
+                "title": "Our vision",
+                "content": "",
+            },
+            "mission": {
+                "eyebrow": "Mission",
+                "title": "Our mission",
+                "content": "",
+            },
         },
     )
     maintenance_mode: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
